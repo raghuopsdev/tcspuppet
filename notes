@@ -1,0 +1,4 @@
+//Keys pushing
+
+ssh-keygen -t rsa -b 4096 -N "" -f ~/.ssh/id_rsa
+az vm user update --resource-group rg-puppet-lab --name puppet-primary --username azureuser --ssh-key-value ~/.ssh/id_rsa.pub
