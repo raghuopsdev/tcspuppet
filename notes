@@ -8,3 +8,33 @@ az vm user update --resource-group rg-puppet-lab --name puppet-primary --usernam
 
 az vm list-ip-addresses --resource-group rg-puppet-training -o table
 
+sudo apt-get update -y && sudo apt-get install -y wget ca-certificates
+wget https://apt.voxpupuli.org/openvox9-release-ubuntu24.04.deb
+sudo dpkg -i openvox9-release-ubuntu24.04.deb
+sudo apt-get update -y
+
+
+
+sudo apt-get install -y openvox-server
+sudo systemctl enable --now puppetserver
+
+
+sudo /opt/puppetlabs/bin/puppet config set server openvox.example.com --section main
+sudo /opt/puppetlabs/bin/puppet ssl bootstrap
+sudo /opt/puppetlabs/bin/puppetserver ca sign --all
+sudo /opt/puppetlabs/bin/puppet agent -t
+
+
+On a Client Machine
+==========================
+
+
+echo "<SERVER_PRIVATE_IP> openvox.example.com" | sudo tee -a /etc/hosts
+sudo apt-get update -y && sudo apt-get install -y wget ca-certificates
+wget https://apt.voxpupuli.org/openvox9-release-ubuntu24.04.deb
+sudo dpkg -i openvox9-release-ubuntu24.04.deb
+sudo apt-get update -y
+sudo apt-get install -y openvox-agent
+sudo /opt/puppetlabs/bin/puppet config set server openvox.example.com --section main
+sudo /opt/puppetlabs/bin/puppet ssl bootstrap
+
